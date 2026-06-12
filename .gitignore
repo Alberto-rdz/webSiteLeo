@@ -1,2 +1,5 @@
 # Documentos originales (no publicar en la web)
 Leo/
+
+# Configuración interna de Claude Code
+.claude/
