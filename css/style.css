@@ -1,0 +1,310 @@
+/* ===========================================================
+   NBA - Proyecto Escolar
+   Hoja de estilos principal (estilo NBA moderno)
+   =========================================================== */
+
+:root {
+  --nba-blue: #17408b;
+  --nba-red:  #c9082a;
+  --dark:     #0d1117;
+  --dark-2:   #161b26;
+  --dark-3:   #1f2633;
+  --text:     #e9eef5;
+  --text-dim: #9aa6b8;
+  --gold:     #f2c14e;
+  --border:   #2a3140;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--dark);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+/* ---------- Barra de navegación ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 0.8rem 1.5rem;
+  background: linear-gradient(90deg, var(--nba-blue), var(--dark-2) 50%, var(--nba-red));
+  border-bottom: 3px solid var(--gold);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+.navbar .brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 800;
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.navbar .brand .ball { font-size: 1.6rem; }
+
+.nav-links {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text);
+  text-decoration: none;
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav-links a:hover { background: rgba(255,255,255,0.15); }
+.nav-links a.active { background: #fff; color: var(--nba-blue); }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  padding: 4.5rem 1.5rem;
+  text-align: center;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(23,64,139,0.45), transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(201,8,42,0.45), transparent 45%),
+    var(--dark-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #fff, var(--gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  max-width: 720px;
+  margin: 1.1rem auto 0;
+  color: var(--text-dim);
+  font-size: 1.1rem;
+}
+
+.hero .tag {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.3rem 1rem;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  color: var(--gold);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ---------- Contenedor ---------- */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+.section-title {
+  font-size: 1.9rem;
+  font-weight: 800;
+  margin-bottom: 0.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.section-title::before {
+  content: "";
+  width: 6px;
+  height: 1.6rem;
+  background: linear-gradient(var(--nba-red), var(--nba-blue));
+  border-radius: 3px;
+}
+.section-sub {
+  color: var(--text-dim);
+  margin-bottom: 2rem;
+  max-width: 760px;
+}
+
+/* ---------- Tarjetas ---------- */
+.card {
+  background: var(--dark-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.6rem;
+  margin-bottom: 1.4rem;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.card:hover { transform: translateY(-3px); border-color: var(--nba-red); }
+.card h3 {
+  color: var(--gold);
+  font-size: 1.25rem;
+  margin-bottom: 0.6rem;
+}
+.card p { color: var(--text-dim); }
+.card p + p { margin-top: 0.7rem; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.2rem;
+}
+
+/* ---------- Tarjetas de navegación (home) ---------- */
+.home-cards { margin-top: 2.5rem; }
+.home-card {
+  display: block;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--dark-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.8rem;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.home-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.home-card .icon { font-size: 2.4rem; }
+.home-card h3 { color: #fff; margin: 0.6rem 0 0.4rem; font-size: 1.2rem; }
+.home-card p { color: var(--text-dim); font-size: 0.95rem; }
+.home-card .go { color: var(--nba-red); font-weight: 700; margin-top: 0.7rem; display: inline-block; }
+
+/* ---------- Línea de tiempo (camino al campeonato) ---------- */
+.timeline {
+  position: relative;
+  margin: 2rem 0;
+  padding-left: 2.2rem;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(var(--nba-blue), var(--nba-red));
+}
+.timeline-item { position: relative; margin-bottom: 1.6rem; }
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -2.2rem;
+  top: 4px;
+  width: 18px;
+  height: 18px;
+  background: var(--gold);
+  border: 3px solid var(--dark);
+  border-radius: 50%;
+}
+.timeline-item h3 { color: var(--gold); font-size: 1.15rem; margin-bottom: 0.3rem; }
+.timeline-item p { color: var(--text-dim); }
+
+/* ---------- Imágenes ---------- */
+.figure {
+  margin: 1.5rem 0;
+  text-align: center;
+}
+.figure img {
+  max-width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #fff;
+}
+.figure figcaption {
+  margin-top: 0.6rem;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* ---------- Tabla de jugadores ---------- */
+.table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+  background: var(--dark-2);
+}
+thead th {
+  background: linear-gradient(90deg, var(--nba-blue), var(--nba-red));
+  color: #fff;
+  padding: 0.9rem 0.8rem;
+  text-align: left;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  position: sticky;
+  top: 0;
+}
+tbody td { padding: 0.8rem; border-top: 1px solid var(--border); color: var(--text-dim); }
+tbody tr:hover { background: var(--dark-3); }
+tbody td.player { color: #fff; font-weight: 700; }
+tbody td.team { color: var(--gold); text-transform: capitalize; }
+.stat { text-align: center; font-variant-numeric: tabular-nums; }
+
+/* ---------- Posiciones ---------- */
+.pos-list { counter-reset: pos; }
+.pos-item {
+  display: flex;
+  gap: 1.2rem;
+  align-items: flex-start;
+  background: var(--dark-2);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--nba-red);
+  border-radius: 10px;
+  padding: 1.4rem;
+  margin-bottom: 1.2rem;
+}
+.pos-num {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--nba-blue), var(--nba-red));
+  border-radius: 50%;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #fff;
+}
+.pos-item h3 { color: var(--gold); font-size: 1.3rem; margin-bottom: 0.4rem; }
+.pos-item p { color: var(--text-dim); }
+
+/* ---------- Pie de página ---------- */
+.footer {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  background: var(--dark-2);
+  border-top: 3px solid var(--gold);
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+.footer strong { color: var(--text); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  .navbar { justify-content: center; }
+  .pos-item { flex-direction: column; align-items: center; text-align: center; }
+}
